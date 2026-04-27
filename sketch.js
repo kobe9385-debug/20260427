@@ -68,13 +68,20 @@ function draw() {
       }
       endShape();
 
-      // 繪製指尖圓點 (每個手指陣列的最後一個點)
+      // 繪製指尖火光效果 (每個手指陣列的最後一個點)
       let tip = hand.keypoints[finger[finger.length - 1]];
       let tipX = map(tip.x, 0, 640, 0, width);
       let tipY = map(tip.y, 0, 480, 0, height);
-      fill(255); // 白色圓點
-      noStroke();
-      circle(tipX, tipY, 15);
+      
+      // 產生多層隨機圓形模擬火焰跳動
+      for (let k = 0; k < 8; k++) {
+        fill(255, random(50, 200), 0, 150); // 隨機橘紅色系，帶透明度
+        noStroke();
+        let fireSize = random(15, 40);
+        ellipse(tipX + random(-10, 10), tipY - random(0, 25), fireSize);
+      }
+      fill(255, 255, 200); // 火焰核心（淡黃色）
+      circle(tipX, tipY, 10);
     }
   }
   pop();
@@ -84,8 +91,8 @@ function draw() {
   stroke(0);         // 加入黑色外框讓文字在影像上更清楚
   strokeWeight(2);
   textSize(32);      // 設定文字大小
-  textAlign(CENTER, CENTER);
-  text("414730209李O鈞", width / 2, height / 2);
+  textAlign(CENTER, TOP);
+  text("414730209李O鈞", width / 2, 20);
 
   // 除錯用：顯示目前偵測到的手部數量
   fill(255);
