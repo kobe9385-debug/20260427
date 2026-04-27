@@ -55,6 +55,9 @@ function draw() {
 
     // 遍歷每一根手指並繪製線條
     for (let finger of fingerIndices) {
+      noFill();
+      stroke(0, 255, 0); // 設定線條為綠色
+      strokeWeight(5);   // 設定線條寬度
       beginShape();
       for (let idx of finger) {
         let keypoint = hand.keypoints[idx];
@@ -64,12 +67,22 @@ function draw() {
         vertex(mappedX, mappedY);
       }
       endShape();
+
+      // 繪製指尖圓點 (每個手指陣列的最後一個點)
+      let tip = hand.keypoints[finger[finger.length - 1]];
+      let tipX = map(tip.x, 0, 640, 0, width);
+      let tipY = map(tip.y, 0, 480, 0, height);
+      fill(255); // 白色圓點
+      noStroke();
+      circle(tipX, tipY, 15);
     }
   }
   pop();
 
   // 在畫布中間新增文字
   fill(255, 255, 0); // 設定文字顏色為黃色，增加辨識度
+  stroke(0);         // 加入黑色外框讓文字在影像上更清楚
+  strokeWeight(2);
   textSize(32);      // 設定文字大小
   textAlign(CENTER, CENTER);
   text("414730209李O鈞", width / 2, height / 2);
